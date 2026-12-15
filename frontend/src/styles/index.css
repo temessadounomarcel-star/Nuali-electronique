@@ -1,0 +1,321 @@
+@import 'tailwindcss';
+
+/* Thème piloté par l'attribut data-theme (clair par défaut, bascule sombre). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Charte NUALI ELECTRONIQUE aux couleurs de la Guinée : rouge, jaune, vert, sur noir et blanc.
+ * Vert : actions principales (boutons, liens). Rouge : promotions et prix barrés. Jaune : accents sur fond sombre.
+ */
+@theme {
+  --color-ink: #0f0f10;
+  --color-ink-soft: #1a1a1c;
+  --color-ink-line: #2c2c30;
+  --color-electric: #00804f;
+  --color-electric-dark: #006b42;
+  --color-cyan: #fcd116;
+  --color-volt: #fcd116;
+  /* Couleurs exactes du drapeau guinéen. */
+  --color-rouge: #ce1126;
+  --color-jaune: #fcd116;
+  --color-vert: #009460;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --shadow-glow: 0 10px 30px -10px rgba(0, 128, 79, 0.5);
+  --shadow-card: 0 1px 2px rgba(15, 15, 16, 0.06), 0 8px 24px -12px rgba(15, 15, 16, 0.2);
+
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Couleurs sémantiques dépendant du thème. */
+@theme inline {
+  --color-bg: var(--nu-bg);
+  --color-fg: var(--nu-fg);
+  --color-card: var(--nu-card);
+  --color-muted: var(--nu-muted);
+  --color-line: var(--nu-line);
+  --color-soft: var(--nu-soft);
+  --color-primary: var(--nu-primary);
+  --color-primary-ink: var(--nu-primary-ink);
+}
+
+:root,
+[data-theme='light'] {
+  --nu-bg: #f7f7f5;
+  --nu-fg: #111112;
+  --nu-card: #ffffff;
+  --nu-muted: #5b5b60;
+  --nu-line: rgba(17, 17, 18, 0.1);
+  --nu-soft: #efefec;
+  --nu-primary: #00804f;
+  /* Vert lisible en texte (contraste ≥ 4,5:1 sur fond clair). */
+  --nu-primary-ink: #006b42;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --nu-bg: #0b0b0c;
+  --nu-fg: #f2f2f2;
+  --nu-card: #161618;
+  --nu-muted: #a3a3a8;
+  --nu-line: rgba(255, 255, 255, 0.12);
+  --nu-soft: #212124;
+  --nu-primary: #1fbf75;
+  --nu-primary-ink: #3ddc8f;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-primary outline-2 outline-offset-2;
+  }
+  ::selection {
+    @apply bg-electric text-white;
+  }
+}
+
+@layer components {
+  /* Marges latérales du contenu : plus généreuses sur tablette (md), où l'écran est large mais tenu en main. */
+  .container-nu {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-12 lg:px-10 xl:px-12;
+  }
+  /* Rangée défilante qui va jusqu'au bord de l'écran, alignée sur les marges de .container-nu. */
+  .deborde-nu {
+    @apply -mx-5 px-5 sm:-mx-8 sm:px-8 md:-mx-12 md:px-12 lg:-mx-10 lg:px-10 xl:-mx-12 xl:px-12;
+  }
+  .card {
+    @apply bg-card border-line rounded-2xl border;
+  }
+  /* Grille décorative des sections sombres. */
+  .grid-tech {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  /* Dégradé tricolore, pour les titres sur fond sombre. */
+  .text-gradient {
+    @apply from-rouge via-jaune to-vert bg-gradient-to-r bg-clip-text text-transparent;
+  }
+  /* Variante lisible sur fond clair (jaune assombri). */
+  .text-gradient-clair {
+    @apply from-rouge to-electric bg-gradient-to-r via-[#c99a00] bg-clip-text text-transparent;
+  }
+  [data-theme='dark'] .text-gradient-clair {
+    @apply from-rouge via-jaune to-vert;
+  }
+  /* Bande aux couleurs du drapeau guinéen. */
+  .bande-guinee {
+    background: linear-gradient(
+      90deg,
+      var(--color-rouge) 0 33.33%,
+      var(--color-jaune) 33.33% 66.66%,
+      var(--color-vert) 66.66% 100%
+    );
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Texte riche des fiches produits (description saisie en texte brut, sauts de ligne conservés). */
+  .prose-nu {
+    @apply text-muted leading-relaxed whitespace-pre-line;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Impression du badge : seule la zone d'impression est visible, couleurs conservées. */
+.zone-impression {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html.impression-badge body > *:not(.zone-impression) {
+    display: none !important;
+  }
+  html.impression-badge .zone-impression {
+    display: block;
+  }
+  html.impression-badge .badge-carte {
+    box-shadow: none;
+    border: 0.2mm solid #08170f;
+  }
+  html.impression-badge .badge-carte,
+  html.impression-badge .badge-carte * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Barre de progression du diaporama d'accueil. */
+@keyframes progression {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Reçu de commande : une seule page A5 (le composant réduit le contenu s'il dépasse). */
+.zone-recu {
+  display: none;
+}
+html.impression-recu .zone-recu {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: -10000px;
+}
+.recu-a5 {
+  box-sizing: border-box;
+  color: #0f0f10;
+  background: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 9pt;
+  line-height: 1.35;
+}
+.recu-a5 p {
+  margin: 0;
+}
+.recu-entete {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+}
+.recu-marque {
+  font-size: 13pt;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.recu-droite {
+  text-align: right;
+}
+.recu-titre {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #00804f;
+}
+.recu-bande {
+  height: 1.2mm;
+  margin: 3mm 0;
+  background: linear-gradient(to right, #ce1126 33.3%, #fcd116 33.3% 66.6%, #009460 66.6%);
+}
+.recu-blocs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+  margin-bottom: 3mm;
+}
+.recu-label {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+.recu-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.recu-table th {
+  font-size: 7.5pt;
+  text-align: left;
+  border-bottom: 0.3mm solid #0f0f10;
+  padding: 1mm 0.8mm;
+}
+.recu-table td {
+  border-bottom: 0.2mm solid #ddd;
+  padding: 1mm 0.8mm;
+  vertical-align: top;
+}
+.recu-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.recu-sku {
+  color: #666;
+  font-size: 7pt;
+}
+.recu-totaux {
+  margin: 2.5mm 0 0 auto;
+  width: 60%;
+}
+.recu-totaux p {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4mm 0;
+}
+.recu-total {
+  border-top: 0.3mm solid #0f0f10;
+  margin-top: 1mm;
+  padding-top: 1mm !important;
+  font-size: 11pt;
+  font-weight: 800;
+}
+.recu-pied {
+  margin-top: 4mm;
+  font-size: 7.5pt;
+  color: #444;
+}
+.recu-merci {
+  margin-top: 2mm !important;
+  text-align: center;
+  font-weight: 700;
+  color: #00804f;
+}
+@page recu {
+  size: A5 portrait;
+  margin: 7mm;
+}
+@media print {
+  html.impression-recu body > *:not(.zone-recu) {
+    display: none !important;
+  }
+  html.impression-recu .zone-recu {
+    position: static;
+    page: recu;
+    break-inside: avoid;
+  }
+  html.impression-recu .recu-a5,
+  html.impression-recu .recu-a5 * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

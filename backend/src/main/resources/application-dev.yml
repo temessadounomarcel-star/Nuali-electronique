@@ -1,0 +1,8 @@
+# Développement local
+logging:
+  level:
+    com.nuali: DEBUG
+    org.springframework.security: INFO
+springdoc:
+  swagger-ui:
+    enabled: true

@@ -1,0 +1,36 @@
+# --- Environnement & secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# --- Java / Maven ---
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# --- Node / React ---
+node_modules/
+frontend/dist/
+frontend/coverage/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Fichiers uploadés à l'exécution ---
+uploads/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+backups/

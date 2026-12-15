@@ -1,0 +1,13 @@
+# Production : cookies Secure, documentation API désactivée par défaut, logs sobres.
+app:
+  cookie:
+    secure: ${COOKIE_SECURE:true}
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}
+logging:
+  level:
+    root: INFO
+    com.nuali: INFO
