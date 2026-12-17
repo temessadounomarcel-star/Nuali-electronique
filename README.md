@@ -83,6 +83,7 @@ docker compose up -d --build
 | http://localhost:8090 | Boutique |
 | http://localhost:8090/admin | Administration |
 | http://localhost:8026 | Mailpit : e-mails envoyés en local (vérification, mot de passe, commandes) |
+| http://localhost:8081 | phpMyAdmin : visualisation de la base (utilisateur `MYSQL_USER` / `MYSQL_PASSWORD` du `.env`) |
 | http://localhost:8090/swagger-ui.html | Documentation de l'API (si `API_DOCS_ENABLED=true`) |
 
 Accès depuis le réseau local (téléphone, autre poste) : ajoutez `http://<IP-du-poste>:8090` à `CORS_ALLOWED_ORIGINS`
@@ -175,6 +176,7 @@ avec restitution du stock, codes promo, permissions par rôle, administration du
 |---|---|
 | Boutique (Nginx) | 8090 (`APP_PORT`) |
 | Mailpit | 8026 (`MAILPIT_UI_PORT`, lié à 127.0.0.1) |
+| phpMyAdmin | 8081 (`PHPMYADMIN_PORT`, lié à 127.0.0.1) |
 | Backend | 8080, interne au réseau Docker |
 | MySQL / Redis | internes au réseau Docker |
 | Vite (développement) | 5173 |

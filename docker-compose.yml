@@ -45,6 +45,22 @@ services:
       - "127.0.0.1:${MAILPIT_UI_PORT:-8026}:8025"
     networks: [nuali-net]
 
+  # Visualisation de la base : http://localhost:8081 (accessible uniquement depuis cette machine).
+  # Connexion avec MYSQL_USER / MYSQL_PASSWORD (ou root / MYSQL_ROOT_PASSWORD) du fichier .env.
+  phpmyadmin:
+    image: phpmyadmin:5
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "127.0.0.1:${PHPMYADMIN_PORT:-8081}:80"
+    networks: [nuali-net]
+    depends_on:
+      mysql:
+        condition: service_healthy
+
   backend:
     build: ./backend
     restart: unless-stopped
